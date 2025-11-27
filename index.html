@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sharp Edge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"SF Pro Variable"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'system-ui', 'sans-serif'],
+              mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'Monaco', 'monospace'],
+            },
+            colors: {
+              // Essence Design System v3.0 - Dark Mode Mapping
+              background: '#0A0A0A', // Essence Neutral 950
+              surface: {
+                DEFAULT: '#171717', // Essence Neutral 900
+                primary: '#171717',
+                secondary: '#262626', // Essence Neutral 800
+                tertiary: '#404040',  // Essence Neutral 700
+              },
+              content: {
+                primary: '#FAFAFA',   // Essence Neutral 50
+                secondary: '#A3A3A3', // Essence Neutral 400
+                tertiary: '#525252',  // Essence Neutral 600
+                inverse: '#0A0A0A',   // Essence Neutral 950
+              },
+              border: '#262626',      // Essence Neutral 800
+              
+              // Legacy/Component Mapping
+              primary: '#FAFAFA',     // Mapped to Content Primary
+              secondary: '#A3A3A3',   // Mapped to Content Secondary
+              
+              // Essence Accents
+              accent: {
+                DEFAULT: '#3B82F6',   // Essence Blue 500
+                hover: '#60A5FA',     // Essence Blue 400
+                text: '#60A5FA',      // Essence Blue 400
+              },
+              brand: '#8B5CF6',       // Keeping purple for AI brand identity (distinct from UI accent)
+              
+              // Essence Specialized Betting Palette
+              live: '#EF4444',
+              betting: {
+                 live: '#EF4444',
+                 upcoming: '#3B82F6',
+                 final: '#6B7280',
+                 lineUp: '#10B981',
+                 lineDown: '#EF4444',
+                 lineStable: '#A3A3A3',
+                 favorite: '#3B82F6',
+                 underdog: '#F59E0B',
+                 highConfidence: '#10B981',
+                 mediumConfidence: '#F59E0B',
+                 lowConfidence: '#EF4444',
+              }
+            },
+            boxShadow: {
+                sm: '0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2)',
+                md: '0 10px 25px rgba(0, 0, 0, 0.4), 0 5px 10px rgba(0, 0, 0, 0.2)',
+                lg: '0 30px 60px -10px rgba(0, 0, 0, 0.6)',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)',
+              'slide-up': 'slideUp 0.4s cubic-bezier(0.4, 0.0, 0.2, 1)',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(10px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --essence-blue-500: #3B82F6;
+        --essence-neutral-950: #0A0A0A;
+      }
+      body {
+        background-color: #0A0A0A; /* Essence Neutral 950 */
+        color: #FAFAFA; /* Essence Neutral 50 */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Essence Premium Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #262626; /* Neutral 800 */
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #404040; /* Neutral 700 */
+      }
+
+      /* Essence Utilities */
+      .glass {
+        background: rgba(23, 23, 23, 0.4);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .text-glow {
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.3); /* Blue glow */
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Selection Color */
+      ::selection {
+        background-color: rgba(59, 130, 246, 0.3);
+        color: #60A5FA;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.86.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-content-primary font-sans antialiased overflow-y-scroll">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
